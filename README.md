@@ -4,32 +4,41 @@
 with a thin `ctypes` binding. A wheel contains the FastNoise2 1.1.1 shared library and a
 binding that builds node trees by name and fills NumPy arrays with 2D and 3D noise.
 
+## Status
+
+Unofficial, and not affiliated with FastNoise2. The binding and its tests were written with
+Claude, Anthropic's AI model, for one in-house use. It covers what that use needed, node
+trees by name and 2D and 3D noise into NumPy arrays, not all of FastNoise2, and it comes
+without support. It is not on PyPI.
+
 ## Install
 
-The wheels are attached to the
-[releases](https://github.com/ZettaAI/pyfastnoise2/releases); the package is not on PyPI.
-Point pip, or `uv pip`, at the files of a release:
+The wheels are served from an index that lists them with SHA-256 hashes; the same files
+are attached to the [releases](https://github.com/ZettaAI/pyfastnoise2/releases). Give
+pip, or `uv pip`, the index next to PyPI, which has NumPy:
 
 ```sh
 pip install pyfastnoise2==1.1.1 \
-    --find-links https://github.com/ZettaAI/pyfastnoise2/releases/expanded_assets/v1.1.1
+    --extra-index-url https://us-central1-python.pkg.dev/zetta-research/pyfastnoise2/simple/
 ```
 
-A uv project declares the release as a flat index and takes the package only from there:
+pip treats both indexes alike. To take the package from this index only, install it on its
+own first, with `--index-url` in place of `--extra-index-url` and with `--no-deps`.
+
+A uv project declares the index and takes the package only from there:
 
 ```toml
 [[tool.uv.index]]
 name = "pyfastnoise2"
-url = "https://github.com/ZettaAI/pyfastnoise2/releases/expanded_assets/v1.1.1"
-format = "flat"
+url = "https://us-central1-python.pkg.dev/zetta-research/pyfastnoise2/simple/"
 explicit = true
 
 [tool.uv.sources]
 pyfastnoise2 = { index = "pyfastnoise2" }
 ```
 
-GitHub lists the files without hashes, so `uv.lock` records none for them.
-`uv pip install -r` does not read the sources and needs `--find-links` like pip.
+`uv.lock` then records the hashes. `uv pip install -r` does not read the sources and needs
+the index as `--index`.
 
 | Platform | Wheel name ends in |
 | --- | --- |
